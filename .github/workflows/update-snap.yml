@@ -16,10 +16,12 @@ jobs:
         with:
           token: ${{ secrets.REPO_SCOPED_TOKEN }}
       - name: Fetch release version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION=$(
-            curl -sL https://api.github.com/repos/PrismLauncher/PrismLauncher/releases |
-            jq .  | grep tag_name | grep -v beta | grep -v rc | head -n 1 | cut -d'"' -f4 | tr -d 'v'
+            gh release view --repo PrismLauncher/PrismLauncher \
+              --json tagName --jq '.tagName | ltrimstr("v")'
           )
           echo "VERSION=$VERSION" >> $GITHUB_ENV
           if [ ${#VERSION} -gt 0 ]; then
