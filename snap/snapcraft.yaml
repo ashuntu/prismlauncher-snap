@@ -19,7 +19,7 @@ platforms:
 parts:
   prismlauncher:
     source: https://github.com/PrismLauncher/PrismLauncher.git
-    source-tag: "12.0.0-pre1"
+    source-tag: "11.1.1"
     parse-info:
       - usr/share/metainfo/org.prismlauncher.PrismLauncher.metainfo.xml
     plugin: cmake
@@ -33,7 +33,7 @@ parts:
     override-pull: |
       craftctl default
       # Fix the icon reference in the desktop file
-      sed -i.bak -e 's|Icon=org.prismlauncher.PrismLauncher|Icon=/usr/share/icons/hicolor/scalable/apps/org.prismlauncher.PrismLauncher.svg|g' program_info/org.prismlauncher.PrismLauncher.desktop.in
+      sed -i -e 's|Icon=@Launcher_AppID@|Icon=/usr/share/icons/hicolor/scalable/apps/org.prismlauncher.PrismLauncher.svg|g' program_info/org.prismlauncher.PrismLauncher.desktop.in
       # Remove the build directory so that local development doesn't interfere with Snap compilation
       rm -rf build
       git submodule update --init --recursive
