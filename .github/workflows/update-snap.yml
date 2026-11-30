@@ -24,6 +24,7 @@ jobs:
               --json tagName --jq '.tagName | ltrimstr("v")'
           )
           echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "Found upstream version: $VERSION"
           if [ ${#VERSION} -gt 0 ]; then
             sed -i 's/\(\s*source-tag: \).*$/\1"'"$VERSION"'"/' snap/snapcraft.yaml
           fi
