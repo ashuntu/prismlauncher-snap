@@ -18,7 +18,7 @@ snap install prismlauncher
 
 1. Clone the repository: `git clone https://github.com/ashuntu/prismlauncher-snap`
 2. Enter the repository: `cd prismlauncher-snap`
-3. Run `snapcraft`
+3. Use Snapcraft from `latest/edge` and run `SNAPCRAFT_ENABLE_EXPERIMENTAL_EXTENSIONS=1 snapcraft pack`. The KDE neon 6 extension is experimental on `core26`.
 4. Run `snap install prismlauncher_*.snap --dangerous` to install
 5. Run `snap run prismlauncher` to run PrismLauncher (you'll be able to see logs this way), or click the .desktop icon in your application launcher
 

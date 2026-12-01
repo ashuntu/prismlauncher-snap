@@ -1,6 +1,6 @@
 name: prismlauncher
 license: GPL-3.0-only
-base: core24
+base: core26
 website: https://prismlauncher.org/
 source-code: https://github.com/PrismLauncher/PrismLauncher
 issues: https://github.com/PrismLauncher/PrismLauncher/issues
@@ -51,8 +51,6 @@ parts:
       - libarchive-dev
       - libtomlplusplus-dev
       - libxkbcommon-dev
-    build-snaps:
-      - kde-qt6-core24-sdk
     stage-packages:
       - openjdk-25-jre
       - openjdk-21-jre
